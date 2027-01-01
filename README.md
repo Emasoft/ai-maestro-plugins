@@ -13,7 +13,7 @@ This repo is a **plugin index** — it lists available plugins that Claude Code 
 |--------|---------|----------|-------------|
 | [ai-maestro-architect-agent](https://github.com/Emasoft/ai-maestro-architect-agent) | 2.18.0 | Role Plugin | ARCHITECT title — design documents, requirements, architecture |
 | [ai-maestro-assistant-manager-agent](https://github.com/Emasoft/ai-maestro-assistant-manager-agent) | 2.20.1 | Role Plugin | MANAGER title — user interlocutor, directs other agents |
-| [ai-maestro-assistant-role-agent](https://github.com/Emasoft/ai-maestro-assistant-role-agent) | 0.6.0 | Role Plugin | ASSISTANT title — one per human user (except the MAESTRO); plans like a MANAGER, programs like an AUTONOMOUS agent |
+| [ai-maestro-assistant-role-agent](https://github.com/Emasoft/ai-maestro-assistant-role-agent) | 0.6.1 | Role Plugin | ASSISTANT title — one per human user (except the MAESTRO); plans like a MANAGER, programs like an AUTONOMOUS agent |
 | [ai-maestro-autonomous-agent](https://github.com/Emasoft/ai-maestro-autonomous-agent) | 1.7.0 | Role Plugin | AUTONOMOUS title — mandatory role-plugin for no-team agents; enforces workspace isolation, forbids cross-agent mutation, respects AMP comm graph |
 | [ai-maestro-chief-of-staff](https://github.com/Emasoft/ai-maestro-chief-of-staff) | 2.36.2 | Role Plugin | CHIEF-OF-STAFF title — per-team agent management, staff planning |
 | [ai-maestro-integrator-agent](https://github.com/Emasoft/ai-maestro-integrator-agent) | 1.9.1 | Role Plugin | INTEGRATOR title — quality gates, PR review, merging, releases |
