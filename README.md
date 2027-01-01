@@ -13,7 +13,7 @@ Install with `--scope user` (all sessions) or `--scope project`.
 | Plugin | Category | Description |
 |--------|----------|-------------|
 | [ai-maestro-plugin](https://github.com/Emasoft/ai-maestro-plugin) | productivity | Agent management, memory search (transcripts), markdown memory protocol (memory-recall/memory-write + memgrep), code graph, AMP messaging, AID identity, docs search, planning, team governance, team kanban, MCP discovery, hook debugging, network security. Requires the AI Maestro server. |
-| [ai-maestro-janitor](https://github.com/Emasoft/ai-maestro-janitor) | core-plugin | Session-scoped janitor — reconciles PRs, worktrees, TRDD drift, and task/PR mismatches, auto-resumes on rate-limit, keeps the prompt cache warm via a single durable cron heartbeat. No external daemon. |
+| [ai-maestro-janitor](https://github.com/Emasoft/ai-maestro-janitor) | core-plugin | Keeps your dev environment tidy and secure, in the background: drift + supply-chain detectors, secret/injection guards on tool calls, rate-limit auto-resume, and a markdown memory system. Runs on a per-session CronCreate heartbeat (session-scoped, re-armed each session) plus one machine-wide background daemon that owns every global-scope update. |
 
 ### Role-Plugins
 
