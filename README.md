@@ -12,21 +12,22 @@ Install with `--scope user` (all sessions) or `--scope project`.
 
 | Plugin | Category | Description |
 |--------|----------|-------------|
-| [ai-maestro-plugin](https://github.com/Emasoft/ai-maestro-plugin) | productivity | Agent management, memory search (transcripts), markdown memory protocol (memory-recall/memory-write + memgrep), code graph, AMP messaging, AID identity, docs search, planning, team governance, team kanban, MCP discovery, hook debugging, network security. Requires the AI Maestro server. |
+| [ai-maestro-plugin](https://github.com/Emasoft/ai-maestro-plugin) | productivity | AI agent orchestration — agent management, memory search, task planning, team governance, team kanban, MCP discovery, hook debugging, AMP messaging, AID identity, and network security. Requires AI Maestro server. |
 | [ai-maestro-janitor](https://github.com/Emasoft/ai-maestro-janitor) | core-plugin | Keeps your dev environment tidy and secure, in the background: drift + supply-chain detectors, secret/injection guards on tool calls, rate-limit auto-resume, and a markdown memory system. Runs on a per-session CronCreate heartbeat (session-scoped, re-armed each session) plus one machine-wide background daemon that owns every global-scope update. |
 
 ### Role-Plugins
 
-One per AI Maestro governance title. Install with `--scope local` inside the agent's project directory.
+Each is bound to an AI Maestro governance title, taken from `compatible-titles` in the plugin's `<name>.agent.toml`. Install with `--scope local` inside the agent's project directory.
 
 | Plugin | Governance Title | Description |
 |--------|-----------------|-------------|
 | [ai-maestro-assistant-manager-agent](https://github.com/Emasoft/ai-maestro-assistant-manager-agent) | MANAGER | User interlocutor, directs other agents |
+| [ai-maestro-assistant-role-agent](https://github.com/Emasoft/ai-maestro-assistant-role-agent) | ASSISTANT | One per human user (except the MAESTRO); plans like a MANAGER, programs like an AUTONOMOUS agent |
 | [ai-maestro-chief-of-staff](https://github.com/Emasoft/ai-maestro-chief-of-staff) | CHIEF-OF-STAFF | Per-team agent management, staff planning |
 | [ai-maestro-architect-agent](https://github.com/Emasoft/ai-maestro-architect-agent) | ARCHITECT | Design documents, requirements, architecture |
 | [ai-maestro-orchestrator-agent](https://github.com/Emasoft/ai-maestro-orchestrator-agent) | ORCHESTRATOR | Task distribution, kanban, coordination |
 | [ai-maestro-integrator-agent](https://github.com/Emasoft/ai-maestro-integrator-agent) | INTEGRATOR | Quality gates, PR review, merging, releases |
-| [ai-maestro-programmer-agent](https://github.com/Emasoft/ai-maestro-programmer-agent) | PROGRAMMER | General-purpose implementer, writes code |
+| [ai-maestro-programmer-agent](https://github.com/Emasoft/ai-maestro-programmer-agent) | MEMBER | General-purpose implementer, writes code |
 | [ai-maestro-maintainer-agent](https://github.com/Emasoft/ai-maestro-maintainer-agent) | MAINTAINER | Polls GitHub issues, triages bugs, fixes valid issues via publish pipeline |
 | [ai-maestro-autonomous-agent](https://github.com/Emasoft/ai-maestro-autonomous-agent) | AUTONOMOUS | Mandatory role-plugin for no-team agents; enforces workspace isolation, forbids cross-agent mutation, respects the AMP comm graph |
 
@@ -36,16 +37,17 @@ One per AI Maestro governance title. Install with `--scope local` inside the age
 |--------|-------------|
 | [ai-maestro-visual-communicator-plugin](https://github.com/Emasoft/ai-maestro-visual-communicator-plugin) | Interactive HTML pages — diagrams, diff reviews, plan reviews, slide decks, data tables, and modal-comment agent reports. Every page sends the user's selection back to the agent. |
 
+### Design
+
+| Plugin | Governance Title | Description |
+|--------|-----------------|-------------|
+| [ai-maestro-webdesign](https://github.com/Emasoft/ai-maestro-webdesign) | MEMBER | Consolidated web-design plugin: design judgment (Claude Design principles), ASCII sketch/parse, diagrams, infographics, style extraction, and preview. amw-design-principles orchestrates every sub-skill; amw-dev-browser is the only browser-automation primitive for input workflows. |
+
 ## Memory system
 
-`ai-maestro-plugin` (v2.6.0+) hosts the ecosystem's shared memory system, made of two **complementary** layers:
+The ecosystem's shared memory is a markdown wiki-memory system owned by [`ai-maestro-janitor`](https://github.com/Emasoft/ai-maestro-janitor): it provides the `/janitor-memory-recall`, `/janitor-memory-write` and `/janitor-memory-update` commands and publishes the `memgrep` engine. `ai-maestro-plugin` ships the `memory-search` skill, which recalls from that corpus. Recall degrades to plain `grep` when `memgrep` is not installed.
 
-| Layer | What it remembers | How to use it |
-|-------|-------------------|---------------|
-| `memory-search` skill | **Conversation transcripts** — what was said in past sessions, indexed by the AI Maestro server | Requires the AI Maestro server; query past conversations by topic |
-| Markdown memory protocol | **Curated notes** — durable facts an agent chose to write down, one markdown file per fact, indexed by symptom | `memory-recall` / `memory-write` skills + the `memory-protocol` rule; recall is powered by the bundled [`memgrep`](https://github.com/Emasoft/ai-maestro-plugin/tree/main/scripts/memgrep) tool (`scripts/install-memgrep.sh`; degrades to plain `grep` when memgrep is not installed) |
-
-**Role-plugins and the shared protocol:** the Claude Code marketplace spec registers plugins only — there is no skill-level registry or cross-plugin dependency field. A role-plugin gets the shared memory protocol by being installed **alongside** `ai-maestro-plugin`: skills resolve at runtime when both plugins are active in the session. Install the core plugin at user scope and the role-plugin at local scope (see Installation below).
+**Dependencies:** `ai-maestro-plugin` declares `ai-maestro-janitor` and `dev-browser` as dependencies, and every plugin in the Role-Plugins table declares `ai-maestro-plugin`. Claude Code installs declared dependencies along with a plugin, at the same scope. To have the core plugin in all sessions, install it at user scope before you install a role-plugin at local scope (see Installation below).
 
 ## Installation
 
@@ -56,10 +58,10 @@ Add this marketplace to Claude Code, then install individual plugins:
 claude plugin marketplace add https://github.com/Emasoft/ai-maestro-plugins
 
 # Install the core AI Maestro plugin (user scope -- available in all sessions)
-claude plugin install ai-maestro-plugin ai-maestro-plugins --scope user
+claude plugin install ai-maestro-plugin@ai-maestro-plugins --scope user
 
 # Install a role-plugin (local scope -- per agent project directory)
-claude plugin install ai-maestro-programmer-agent ai-maestro-plugins --scope local
+claude plugin install ai-maestro-programmer-agent@ai-maestro-plugins --scope local
 
 # Restart Claude Code to activate newly installed plugins
 # In Claude Code: use /reload-plugins or restart the session
