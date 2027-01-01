@@ -20,3 +20,10 @@ node_modules/
 # Agent reports (private data — never commit)
 /reports/
 /reports_dev/
+# >>> ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) >>>
+.env
+.env.*
+id_rsa*
+*.pem
+*.key
+# <<< ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) <<<
