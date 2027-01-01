@@ -6,9 +6,7 @@
   },
   "metadata": {
     "description": "Official AI Maestro plugins for Claude Code",
-    "version": "1.0.0",
-    "homepage": "https://github.com/23blocks-OS/ai-maestro",
-    "repository": "https://github.com/23blocks-OS/ai-maestro-plugins"
+    "version": "1.0.0"
   },
   "plugins": [
     {
@@ -17,8 +15,8 @@
         "source": "url",
         "url": "https://github.com/Emasoft/ai-maestro-plugin.git"
       },
-      "description": "AI agent orchestration \u2014 agent management, memory search (transcripts), markdown memory protocol (memory-recall/memory-write skills, memory-protocol rule, memgrep), code graph, AMP messaging, AID identity, docs search, planning, team governance, team kanban, MCP discovery, hook debugging, network security. Requires AI Maestro server.",
-      "version": "3.2.2",
+      "description": "AI agent orchestration \u2014 agent management, memory search, task planning, team governance, team kanban, MCP discovery, hook debugging, AMP messaging, AID identity, and network security. Requires AI Maestro server.",
+      "version": "3.2.6",
       "author": {
         "name": "23blocks"
       },
@@ -61,8 +59,8 @@
         "source": "url",
         "url": "https://github.com/Emasoft/ai-maestro-assistant-role-agent.git"
       },
-      "description": "ASSISTANT title \u2014 one per human user; plans like a MANAGER, programs like an AUTONOMOUS agent",
-      "version": "0.5.1",
+      "description": "ASSISTANT title \u2014 one per human user (except the MAESTRO); plans like a MANAGER, programs like an AUTONOMOUS agent",
+      "version": "0.6.0",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-assistant-role-agent"
     },
@@ -73,7 +71,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-chief-of-staff.git"
       },
       "description": "CHIEF-OF-STAFF title \u2014 per-team agent management, staff planning",
-      "version": "2.35.1",
+      "version": "2.36.2",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-chief-of-staff"
     },
@@ -84,7 +82,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-architect-agent.git"
       },
       "description": "ARCHITECT title \u2014 design documents, requirements, architecture",
-      "version": "2.17.10",
+      "version": "2.17.21",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-architect-agent"
     },
@@ -95,7 +93,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-orchestrator-agent.git"
       },
       "description": "ORCHESTRATOR title \u2014 task distribution, kanban, coordination",
-      "version": "1.13.14",
+      "version": "1.13.15",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-orchestrator-agent"
     },
@@ -106,7 +104,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-integrator-agent.git"
       },
       "description": "INTEGRATOR title \u2014 quality gates, PR review, merging, releases",
-      "version": "1.7.6",
+      "version": "1.9.0",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-integrator-agent"
     },
@@ -116,8 +114,8 @@
         "source": "url",
         "url": "https://github.com/Emasoft/ai-maestro-programmer-agent.git"
       },
-      "description": "PROGRAMMER title \u2014 general-purpose implementer, writes code",
-      "version": "2.0.12",
+      "description": "MEMBER title \u2014 general-purpose implementer, writes code",
+      "version": "2.1.4",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-programmer-agent"
     },
@@ -128,7 +126,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-maintainer-agent.git"
       },
       "description": "MAINTAINER title \u2014 polls GitHub issues, triages bugs, fixes valid issues via publish pipeline",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-maintainer-agent"
     },
@@ -139,7 +137,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-autonomous-agent.git"
       },
       "description": "AUTONOMOUS title \u2014 mandatory role-plugin for no-team agents; enforces workspace isolation, forbids cross-agent mutation, respects AMP comm graph",
-      "version": "1.6.23",
+      "version": "1.7.0",
       "category": "role-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-autonomous-agent"
     },
@@ -149,8 +147,8 @@
         "source": "url",
         "url": "https://github.com/Emasoft/ai-maestro-janitor.git"
       },
-      "description": "Session-scoped janitor \u2014 reconciles PRs/worktrees/TRDD drift/task-PR mismatches, auto-resumes on rate-limit, keeps prompt cache warm via a single durable CronCreate heartbeat. No external daemon.",
-      "version": "3.4.14",
+      "description": "Keeps your dev environment tidy and secure, in the background: drift + supply-chain detectors, secret/injection guards on tool calls, rate-limit auto-resume, and a markdown memory system. Runs on a per-session CronCreate heartbeat (session-scoped, re-armed each session) plus one machine-wide background daemon that owns every global-scope update.",
+      "version": "3.13.5",
       "category": "core-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-janitor"
     },
@@ -161,7 +159,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-visual-communicator-plugin.git"
       },
       "description": "Generate interactive HTML pages \u2014 diagrams, diff reviews, plan reviews, slide decks, data tables, and v2 modal-comment agent reports. Every page sends the user's selection (or per-element comment thread) back to the agent.",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "author": {
         "name": "Emasoft"
       },
@@ -188,7 +186,7 @@
         "url": "https://github.com/Emasoft/ai-maestro-web-scenario-tester.git"
       },
       "description": "Browser-driven UI scenario-testing harness: author, run, and batch end-to-end scenario tests against a running web app via dev-browser, with fix-as-you-go, screenshots, structured reports, and 11th-hour improvement proposals. AI-Maestro MEMBER role-plugin.",
-      "version": "0.1.3",
+      "version": "0.1.11",
       "author": {
         "name": "Emasoft"
       },
