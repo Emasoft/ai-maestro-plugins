@@ -12,11 +12,9 @@ on:
       - '.claude-plugin/marketplace.json'
       - 'README.md'
       - 'scripts/render_readme_table.py'
+  # No path filter here: the main ruleset requires check-table, and a required
+  # check that a path filter skips stays pending, so the PR could never merge.
   pull_request:
-    paths:
-      - '.claude-plugin/marketplace.json'
-      - 'README.md'
-      - 'scripts/render_readme_table.py'
   workflow_dispatch:
 
 permissions:
