@@ -149,7 +149,7 @@
         "source": "url",
         "url": "https://github.com/Emasoft/ai-maestro-janitor.git"
       },
-      "description": "Session-scoped janitor \u2014 reconciles PRs/worktrees/TRDD drift/task-PR mismatches, auto-resumes on rate-limit, keeps prompt cache warm via a single durable CronCreate heartbeat. No external daemon.",
+      "description": "Keeps your dev environment tidy and secure, in the background: drift + supply-chain detectors, secret/injection guards on tool calls, rate-limit auto-resume, and a markdown memory system. Runs on a per-session CronCreate heartbeat (session-scoped, re-armed each session) plus one machine-wide background daemon that owns every global-scope update.",
       "version": "3.13.5",
       "category": "core-plugin",
       "repository": "https://github.com/Emasoft/ai-maestro-janitor"
