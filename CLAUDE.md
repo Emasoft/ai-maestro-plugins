@@ -14,7 +14,7 @@ There is no build step, no test suite, no application code. Edits here are eithe
 
 `.claude-plugin/marketplace.json` defines every available plugin. Each `plugins[]` entry has:
 
-- `name` — install identifier (`claude plugin install <name> ai-maestro-plugins`)
+- `name` — install identifier (`claude plugin install <name>@ai-maestro-plugins`)
 - `source.url` — git URL of the upstream plugin repo
 - `version` — must match the upstream's `.claude-plugin/plugin.json` `version` field
 - `category` — `core-plugin` (installs to user/project scope) or `role-plugin` (installs to local scope, one per agent)
@@ -25,7 +25,7 @@ When adding a new plugin, copy an existing entry as the template and keep the fi
 
 ## Version-bump pipeline
 
-`.github/workflows/update-plugin-version.yml` is the only CI. It fires on:
+`.github/workflows/update-plugin-version.yml` applies the version bumps. It fires on:
 
 1. **`repository_dispatch` type `plugin-updated`** — sent automatically by each plugin repo's own `notify-marketplace.yml` workflow when it tags a release. Payload carries `plugin` (name) and optionally `version`.
 2. **`workflow_dispatch`** — manual trigger via `gh workflow run update-plugin-version.yml -f plugin=<name>`. Use this when an upstream notify failed or you want to force-resync.
@@ -33,7 +33,12 @@ When adding a new plugin, copy an existing entry as the template and keep the fi
 The flow:
 - If the dispatch payload omits `version`, the workflow calls `gh api repos/<owner>/<repo>/contents/.claude-plugin/plugin.json` and pulls the version field directly.
 - A Python heredoc updates the matching `plugins[]` entry in `marketplace.json` in-place (preserves indent=2, trailing newline).
-- If `git diff` shows no change, exits cleanly. Otherwise commits as `chore: bump <plugin> to <version> [skip ci]` and pushes (with up-to-3 retry + `pull --rebase` on conflict).
+- `scripts/render_readme_table.py` regenerates the version table in `README.md` (between the `PLUGIN-VERSIONS` markers). Never edit that block by hand.
+- If `git diff` shows no change, exits cleanly. Otherwise commits `marketplace.json` and `README.md` as `chore: bump <plugin> to <version> [skip ci]` and pushes (with up-to-3 retry + `pull --rebase` on conflict).
+
+`.github/workflows/validate-readme-table.yml` (job `check-table`) fails when that table does not match the manifest. The `main` ruleset requires it, so it must run on every PR: do not add a path filter to its `pull_request` trigger. After any manual manifest edit, run `python3 scripts/render_readme_table.py` and commit the README too.
+
+`python3 scripts/check_fleet.py` (needs `gh`) compares all entries with their repos: version drift, missing resolver tags, failed notify runs, and the core version each plugin needs.
 
 **Concurrency guard**: `concurrency.group: update-plugin-version`, `cancel-in-progress: false` — two plugins released simultaneously serialize, never collide on `marketplace.json`.
 
