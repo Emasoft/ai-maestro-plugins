@@ -16,7 +16,7 @@ To restore a batch (any platform):
     # Selective, manifest-driven:
     while IFS= read -r p; do
       [ -z "$p" ] || [ "${p#\#}" != "$p" ] && continue
-      mv ".trashcan/<timestamp>/${p#./}" "$p"
+      mkdir -p "$(dirname "$p")" && mv ".trashcan/<timestamp>/${p#./}" "$p"
     done < ".trashcan/<timestamp>.txt"
 
 To purge a batch permanently:
