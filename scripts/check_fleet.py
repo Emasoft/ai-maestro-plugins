@@ -38,18 +38,23 @@ def inspect(entry):
     upstream = json.loads(base64.b64decode(content)) if content else None
     wanted = f"refs/tags/{name}--v{version}"
     refs = (gh(f"repos/{repo}/git/matching-refs/tags/{name}--v{version}", ".[].ref") or "").split()
-    runs = gh(f"repos/{repo}/actions/workflows/notify-marketplace.yml/runs?per_page=1", ".workflow_runs[0].conclusion")
+    # Completed runs only: a run in progress has no conclusion yet and is no failure.
+    run = gh(f"repos/{repo}/actions/workflows/notify-marketplace.yml/runs?status=completed&per_page=1", ".workflow_runs[0].conclusion")
     problems, notes = [], []
     if upstream is None:
-        notes.append("no upstream plugin.json, version not comparable")
+        # Only a `strict: false` entry may live without an upstream plugin.json.
+        target = notes if entry.get("strict") is False else problems
+        target.append("no upstream plugin.json, version not comparable")
     elif upstream.get("version") != version:
         problems.append(f"version drift, upstream has {upstream.get('version')}")
     if wanted not in refs:
         problems.append(f"missing tag {name}--v{version}")
-    if runs is None:
+    if run is None:
         notes.append("no notify-marketplace workflow")
-    elif runs != "success":
-        problems.append(f"last notify-marketplace run: {runs}")
+    elif not run:
+        notes.append("notify-marketplace never completed a run")
+    elif run != "success":
+        problems.append(f"last notify-marketplace run: {run}")
     for dep in (upstream or {}).get("dependencies") or []:
         dep = {"name": dep} if isinstance(dep, str) else dep
         if dep.get("name") == CORE:
