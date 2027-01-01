@@ -17,8 +17,9 @@ node_modules/
 /.janitor/
 /.rechecker/
 
-# Agent reports (private data — never commit)
-/reports/
+# Agent output: reports/ holds final, sanitized reports and is tracked; raw and private output is not
+/reports/stop-failure/
+/reports/rechecker/
 /reports_dev/
 # >>> ai-maestro-janitor: credential ignore rules (TRDD-V4DQJ1NV) >>>
 .env
