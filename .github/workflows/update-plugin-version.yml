@@ -55,6 +55,23 @@ jobs:
             echo "No plugin name in payload; aborting." >&2
             exit 1
           fi
+          # Senders pass the REPO name, which can differ from the install name
+          # (repo ai-maestro-web-scenario-tester is entry web-scenario-tester).
+          # Map either one to the entry name. An unknown plugin fails the run:
+          # it used to end green, so those releases were lost without a trace.
+          PLUGIN=$(PLUGIN="$PLUGIN" python3 - <<'PY'
+          import json, os, sys
+          wanted = os.environ['PLUGIN']
+          plugins = json.load(open('.claude-plugin/marketplace.json'))['plugins']
+          def repo(p):
+              return p.get('repository', '').rstrip('/').removesuffix('.git').rsplit('/', 1)[-1]
+          names = ([p['name'] for p in plugins if p['name'] == wanted]
+                   or [p['name'] for p in plugins if repo(p) == wanted])
+          if len(names) != 1:
+              sys.exit(f'{wanted!r} matches {len(names)} marketplace entries, expected 1')
+          print(names[0])
+          PY
+          )
           echo "plugin=$PLUGIN"   >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
